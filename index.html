@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vplyv stresu na duševné zdravie a imunitu študentov</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--primary: #2563eb;
+--secondary: #38bdf8;
+--dark: #0f172a;
+--gray: #475569;
+--bg: #f1f5f9;
+--accent: #e0f2fe;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+background: var(--bg);
+color: var(--dark);
+line-height: 1.7;
+}
+
+html {
+scroll-behavior: smooth;
+scroll-padding-top: 90px;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 24px;
+}
+
+/* ===== HEADER ===== */
+header {
+position: fixed;
+width: 100%;
+top: 0;
+z-index: 1000;
+background: rgba(15,23,42,0.85);
+backdrop-filter: blur(6px);
+}
+
+.nav {
+height: 72px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 24px;
+}
+
+.logo {
+color: #fff;
+font-weight: 700;
+font-size: 18px;
+}
+
+.nav ul {
+list-style: none;
+display: flex;
+gap: 32px;
+}
+
+.nav a {
+color: #e5e7eb;
+font-size: 14px;
+font-weight: 500;
+}
+
+.nav a:hover {
+color: #fff;
+}
+
+/* ===== MOBILE MENU ===== */
+.menu-toggle {
+display: none;
+font-size: 26px;
+background: none;
+border: none;
+color: #fff;
+cursor: pointer;
+}
+
+@media (max-width: 900px) {
+.menu-toggle {
+display: block;
+}
+
+.nav ul {
+position: fixed;
+top: 72px;
+left: 0;
+width: 100%;
+height: calc(100vh - 72px);
+background: #020617;
+flex-direction: column;
+display: none;
+padding-top: 12px;
+}
+
+.nav ul.show {
+display: flex;
+}
+
+.nav ul li a {
+padding: 18px 24px;
+display: block;
+font-size: 16px;
+border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<div class="logo">Duševné zdravie študentov</div>
+
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+<ul id="nav-menu">
+<li><a href="#uvod" onclick="closeMenu()">Úvod</a></li>
+<li><a href="#stres" onclick="closeMenu()">Stres</a></li>
+<li><a href="#dusevne-zdravie" onclick="closeMenu()">Duševné zdravie</a></li>
+<li><a href="#zivotny-styl" onclick="closeMenu()">Životný štýl</a></li>
+<li><a href="#pohyb" onclick="closeMenu()">Pohyb</a></li>
+<li><a href="#test" onclick="closeMenu()">Test stresu</a></li>
+<li><a href="#pomoc" onclick="closeMenu()">Pomoc</a></li>
+</ul>
+</div>
+</header>
+<!-- ===== HERO / ÚVOD ===== -->
+<section class="hero" id="uvod">
+<div class="container">
+<div class="hero-content">
+<h1>
+Vplyv stresu<br>
+na duševné zdravie<br>
+a imunitu študentov
+</h1>
+
+<div class="hero-highlight">
+Dlhodobý stres ovplyvňuje nielen psychickú pohodu,
+ale aj schopnosť organizmu brániť sa proti chorobám.
+</div>
+
+<p>
+Táto webová stránka sa zameriava na vedecky podložené informácie
+o tom, ako akademický tlak, nedostatok spánku a psychické preťaženie
+ovplyvňujú duševné zdravie a imunitný systém študentov.
+</p>
+
+<div class="hero-buttons">
+<a href="#stres" class="btn btn-primary">Preskúmať tému</a>
+<a href="#dusevne-zdravie" class="btn btn-outline">Zistiť viac</a>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+/* ===== HERO ===== */
+.hero {
+min-height: 100vh;
+display: flex;
+align-items: center;
+padding-top: 72px;
+background:
+linear-gradient(rgba(15,23,42,0.75), rgba(15,23,42,0.85)),
+url("students-stress.jpg") center / cover no-repeat;
+}
+
+.hero-content {
+max-width: 720px;
+color: #fff;
+}
+
+.hero h1 {
+font-size: 52px;
+line-height: 1.15;
+margin-bottom: 24px;
+}
+
+.hero p {
+font-size: 19px;
+color: #e5e7eb;
+margin-bottom: 36px;
+}
+
+.hero-highlight {
+background: rgba(37,99,235,0.15);
+padding: 14px 18px;
+border-left: 4px solid var(--secondary);
+margin-bottom: 32px;
+font-size: 15px;
+color: #dbeafe;
+}
+
+.hero-buttons {
+display: flex;
+gap: 16px;
+flex-wrap: wrap;
+}
+
+.btn {
+padding: 14px 30px;
+border-radius: 6px;
+font-size: 15px;
+font-weight: 600;
+display: inline-block;
+}
+
+.btn-primary {
+background: var(--primary);
+color: #fff;
+}
+
+.btn-outline {
+border: 1px solid rgba(255,255,255,0.7);
+color: #fff;
+}
+
+@media (max-width: 900px) {
+.hero h1 {
+font-size: 40px;
+}
+}
+</style>
+
+<!-- ===== STRES ===== -->
+<section class="section section-alt" id="stres">
+<div class="container">
+
+<div class="section-header">
+<h2>Čo je stres a prečo vzniká u študentov</h2>
+<p>
+Stres je prirodzená reakcia organizmu na záťažové situácie.
+U študentov však často nadobúda chronickú formu, ktorá môže
+negatívne ovplyvniť psychické aj fyzické zdravie.
+</p>
+</div>
+
+<div class="stress-grid">
+
+<div class="stress-card">
+<div class="stress-icon">📚</div>
+<h3>Akademický tlak</h3>
+<p>
+Neustále skúšky, testy, termíny a vysoké očakávania
+môžu viesť k dlhodobému psychickému napätiu.
+</p>
+</div>
+
+<div class="stress-card">
+<div class="stress-icon">⏰</div>
+<h3>Nedostatok času</h3>
+<p>
+Kombinácia školy, brigády a osobného života často
+spôsobuje chronický nedostatok oddychu.
+</p>
+</div>
+
+<div class="stress-card">
+<div class="stress-icon">😴</div>
+<h3>Nedostatok spánku</h3>
+<p>
+Nepravidelný spánok oslabuje schopnosť mozgu
+spracovávať stres a zvyšuje únavu.
+</p>
+</div>
+
+<div class="stress-card">
+<div class="stress-icon">🧠</div>
+<h3>Psychická záťaž</h3>
+<p>
+Obavy z budúcnosti a tlak na výkon môžu viesť
+k emočnému vyčerpaniu.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<style>
+/* ===== STRES ===== */
+.section {
+padding: 96px 0;
+background: var(--bg);
+}
+
+.section-alt {
+background: #fff;
+}
+
+.section-header {
+max-width: 720px;
+margin-bottom: 64px;
+}
+
+.section-header h2 {
+font-size: 40px;
+margin-bottom: 16px;
+}
+
+.section-header p {
+font-size: 18px;
+color: var(--gray);
+}
+
+.stress-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+gap: 32px;
+}
+
+.stress-card {
+background: #fff;
+padding: 32px 28px;
+border-radius: 12px;
+box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+}
+</style>
+<!-- ===== DUŠEVNÉ ZDRAVIE ===== -->
+<section class="section" id="dusevne-zdravie">
+<div class="container">
+
+<div class="mental-grid">
+<div class="mental-text">
+<h2>Ako stres ovplyvňuje duševné zdravie študentov</h2>
+<p>
+Dlhodobý alebo intenzívny stres má zásadný vplyv na fungovanie
+centrálneho nervového systému. U študentov môže viesť
+k zhoršovaniu psychickej pohody, koncentrácie
+a celkovej kvality života.
+</p>
+<p>
+Ak stres pretrváva bez dostatočnej regenerácie,
+môže sa prejaviť emocionálne, behaviorálne
+aj kognitívne.
+</p>
+</div>
+
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<h3>Zvýšená úzkosť</h3>
+<p>
+Neustály tlak a obavy z výkonu vedú k pocitom napätia
+a nervozity, ktoré môžu narúšať bežné fungovanie.
+</p>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<h3>Poruchy koncentrácie</h3>
+<p>
+Stres znižuje schopnosť sústredenia, pamäť
+a efektívne spracovanie informácií.
+</p>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<h3>Emočné vyčerpanie</h3>
+<p>
+Dlhodobé preťaženie môže viesť k apatii,
+strate motivácie a pocitom beznádeje.
+</p>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<h3>Riziko depresie a vyhorenia</h3>
+<p>
+Ak stres pretrváva dlhé obdobie, zvyšuje sa riziko
+rozvoja depresívnych stavov a syndrómu vyhorenia.
+</p>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<style>
+/* ===== DUŠEVNÉ ZDRAVIE ===== */
+.mental-grid {
+display: grid;
+grid-template-columns: 1.1fr 0.9fr;
+gap: 64px;
+align-items: start;
+}
+
+.mental-text h2 {
+font-size: 40px;
+margin-bottom: 20px;
+}
+
+.mental-text p {
+font-size: 17px;
+color: var(--gray);
+margin-bottom: 24px;
+}
+
+.timeline {
+position: relative;
+padding-left: 48px;
+border-left: 3px solid var(--primary);
+}
+
+.timeline-item {
+margin-bottom: 36px;
+position: relative;
+}
+
+.timeline-dot {
+position: absolute;
+left: -12px;
+top: 6px;
+width: 18px;
+height: 18px;
+background: var(--primary);
+border-radius: 50%;
+}
+
+@media (max-width: 900px) {
+.mental-grid {
+grid-template-columns: 1fr;
+}
+.timeline {
+padding-left: 32px;
+}
+}
+</style>
+
+<!-- ===== ŽIVOTNÝ ŠTÝL ===== -->
+<section class="section section-alt" id="zivotny-styl">
+<div class="container">
+
+<div class="lifestyle-grid">
+
+<div class="lifestyle-text">
+<h2>Zdravý životný štýl ako ochrana pred stresom</h2>
+
+<p>
+Zdravý životný štýl zohráva kľúčovú úlohu pri zvládaní stresu
+a podpore duševného aj fyzického zdravia študentov.
+</p>
+
+<p>
+Správna výživa, pravidelný režim a hydratácia pomáhajú
+stabilizovať hormonálnu rovnováhu a zvyšujú odolnosť
+organizmu voči záťaži.
+</p>
+
+<ul class="benefits-list">
+<li><span class="benefit-icon">✓</span> stabilnejšia hladina energie</li>
+<li><span class="benefit-icon">✓</span> lepšia koncentrácia</li>
+<li><span class="benefit-icon">✓</span> silnejšia imunita</li>
+<li><span class="benefit-icon">✓</span> nižšia podráždenosť</li>
+</ul>
+</div>
+
+<div class="meal-card">
+<h3>Ukážkový jedálniček</h3>
+<div class="meal"><strong>Raňajky</strong><span>ovsené vločky, ovocie</span></div>
+<div class="meal"><strong>Desiata</strong><span>orechy, jogurt</span></div>
+<div class="meal"><strong>Obed</strong><span>kuracie mäso, ryža</span></div>
+<div class="meal"><strong>Olovrant</strong><span>smoothie</span></div>
+<div class="meal"><strong>Večera</strong><span>celozrnné pečivo</span></div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<style>
+/* ===== ŽIVOTNÝ ŠTÝL ===== */
+.lifestyle-grid {
+display: grid;
+grid-template-columns: 1.1fr 0.9fr;
+gap: 64px;
+}
+
+.benefits-list {
+list-style: none;
+margin-top: 24px;
+}
+
+.benefits-list li {
+display: flex;
+gap: 12px;
+margin-bottom: 14px;
+}
+
+.benefit-icon {
+background: var(--accent);
+color: var(--primary);
+border-radius: 50%;
+width: 26px;
+height: 26px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.meal-card {
+background: #fff;
+padding: 32px;
+border-radius: 14px;
+box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+}
+
+.meal {
+display: flex;
+justify-content: space-between;
+padding-bottom: 10px;
+margin-bottom: 10px;
+border-bottom: 1px solid #e5e7eb;
+}
+
+@media (max-width: 900px) {
+.lifestyle-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+<!-- ===== REGENERÁCIA ===== -->
+<section class="section" id="regeneracia">
+<div class="container">
+
+<div class="section-header">
+<h2>Spánok, regenerácia a rovnováha</h2>
+<p>
+Dostatočný spánok, psychická regenerácia a primeraná
+fyzická aktivita sú kľúčové pre zvládanie stresu
+a udržanie duševnej pohody študentov.
+</p>
+</div>
+
+<div class="regeneration-grid">
+
+<div class="regeneration-card">
+<div class="regeneration-icon">🌙</div>
+<h3>Kvalitný spánok</h3>
+<p>
+Nedostatok spánku zvyšuje hladinu stresových hormónov,
+oslabuje koncentráciu a znižuje schopnosť organizmu
+regenerovať sa. Ideálne je 7–9 hodín spánku denne.
+</p>
+</div>
+
+<div class="regeneration-card">
+<div class="regeneration-icon">🧠</div>
+<h3>Psychická regenerácia</h3>
+<p>
+Relaxačné techniky, krátke prestávky počas učenia
+a digitálny oddych pomáhajú predchádzať
+dlhodobému preťaženiu.
+</p>
+</div>
+
+<div class="regeneration-card">
+<div class="regeneration-icon">🧘</div>
+<h3>Vedomé spomalenie</h3>
+<p>
+Dychové cvičenia, mindfulness a pokojné aktivity
+znižujú vnútorné napätie a podporujú psychickú rovnováhu.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<style>
+/* ===== REGENERÁCIA ===== */
+.regeneration-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 32px;
+margin-top: 48px;
+}
+
+.regeneration-card {
+background: #fff;
+padding: 36px 30px;
+border-radius: 14px;
+box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+}
+
+.regeneration-icon {
+font-size: 28px;
+margin-bottom: 16px;
+}
+</style>
+
+<!-- ===== POHYB ===== -->
+<section class="section section-alt" id="pohyb">
+<div class="container">
+
+<div class="section-header">
+<h2>Pohyb a cvičenie ako nástroj proti stresu</h2>
+<p>
+Pravidelný pohyb pomáha telu uvoľniť napätie,
+znižuje hladinu stresových hormónov
+a podporuje tvorbu endorfínov – hormónov dobrej nálady.
+</p>
+</div>
+
+<div class="regeneration-grid">
+
+<div class="regeneration-card">
+<div class="regeneration-icon">🚶‍♂️</div>
+<h3>Chôdza a ľahký pohyb</h3>
+<p>
+Už 20–30 minút svižnej chôdze denne pomáha
+znížiť psychické napätie, vyčistiť myseľ
+a zlepšiť náladu bez fyzického preťaženia.
+</p>
+</div>
+
+<div class="regeneration-card">
+<div class="regeneration-icon">🧘‍♀️</div>
+<h3>Joga a strečing</h3>
+<p>
+Jemné naťahovanie svalov a joga pomáhajú
+uvoľniť napätie v tele, zlepšiť dýchanie
+a podporiť vnútorný pokoj.
+</p>
+</div>
+
+<div class="regeneration-card">
+<div class="regeneration-icon">💪</div>
+<h3>Ľahký silový tréning</h3>
+<p>
+Cviky s vlastnou váhou (drepy, plank, kliky)
+pomáhajú odbúravať stres a zvyšujú
+pocit kontroly nad vlastným telom.
+</p>
+</div>
+
+<div class="regeneration-card">
+<div class="regeneration-icon">🫁</div>
+<h3>Dychové cvičenia</h3>
+<p>
+Vedomé dýchanie (napr. nádych 4 s – výdych 6 s)
+aktivuje parasympatický nervový systém
+a navodzuje pocit pokoja.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+<!-- ===== PREVENCIA ===== -->
+<section class="section section-alt" id="prevencia">
+<div class="container">
+
+<div class="prevention-wrapper">
+<h2>Prevencia a zvládanie stresu u študentov</h2>
+
+<p>
+Prevencia stresu je kľúčovým prvkom ochrany duševného zdravia.
+Keďže stres nie je možné zo života úplne odstrániť,
+dôležité je naučiť sa ho rozpoznať a vedome s ním pracovať.
+</p>
+
+<h3>Time management a plánovanie</h3>
+<p>
+Nesprávne rozloženie povinností patrí medzi najčastejšie
+príčiny stresu. Realistické plánovanie úloh, rozdelenie
+veľkých cieľov na menšie kroky a pravidelné prestávky
+pomáhajú znížiť pocit zahltenia.
+</p>
+
+<h3>Psychohygiena</h3>
+<p>
+Psychohygiena zahŕňa vedomú starostlivosť o psychické zdravie.
+Patria sem relaxačné techniky, dostatok spánku,
+digitálny oddych a rovnováha medzi štúdiom a voľným časom.
+</p>
+
+<h3>Sociálna podpora</h3>
+<p>
+Otvorená komunikácia s rodinou, priateľmi alebo spolužiakmi
+pomáha znižovať pocit osamelosti a zvyšuje schopnosť
+zvládať náročné obdobia.
+</p>
+
+<div class="prevention-box">
+<p>
+<strong>Dôležité:</strong> Prevencia stresu je dlhodobý proces.
+Pravidelné malé zmeny v dennom režime môžu mať
+výrazný pozitívny vplyv na duševné zdravie.
+</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<style>
+/* ===== PREVENCIA ===== */
+.prevention-wrapper {
+max-width: 900px;
+}
+
+.prevention-wrapper h2 {
+font-size: 42px;
+margin-bottom: 24px;
+}
+
+.prevention-wrapper h3 {
+font-size: 24px;
+margin: 40px 0 16px;
+}
+
+.prevention-wrapper p {
+font-size: 17px;
+color: var(--gray);
+line-height: 1.8;
+margin-bottom: 18px;
+}
+
+.prevention-box {
+background: #ffffff;
+border-left: 5px solid var(--primary);
+padding: 28px 32px;
+margin-top: 40px;
+border-radius: 10px;
+box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+}
+</style>
+
+<!-- ===== ZÁVER ===== -->
+<section class="section" id="zaver">
+<div class="container">
+
+<div class="conclusion-wrapper">
+<h2>Záver: význam prevencie stresu</h2>
+
+<p>
+Stres je neoddeliteľnou súčasťou študentského života,
+avšak jeho dlhodobé pôsobenie môže mať vážne dôsledky
+na psychické aj fyzické zdravie.
+</p>
+
+<p>
+Kombinácia akademického tlaku, nedostatku spánku
+a nevhodného životného štýlu zvyšuje riziko
+vyčerpania a zníženej imunity.
+</p>
+
+<p>
+Pravidelný pohyb, vyvážená strava, kvalitný spánok
+a psychohygiena predstavujú účinnú ochranu
+pred negatívnymi dôsledkami stresu.
+</p>
+
+<h3>Praktické odporúčania</h3>
+
+<div class="recommendations">
+<div class="recommendation-card">
+<h4>Udržuj pravidelný režim</h4>
+<p>Stabilný denný režim pomáha telu aj mysli zvládať záťaž.</p>
+</div>
+
+<div class="recommendation-card">
+<h4>Zaraď pohyb každý deň</h4>
+<p>Aj krátka prechádzka alebo strečing má pozitívny efekt.</p>
+</div>
+
+<div class="recommendation-card">
+<h4>Dopraj si oddych</h4>
+<p>Oddych je nevyhnutný pre regeneráciu a prevenciu vyhorenia.</p>
+</div>
+
+<div class="recommendation-card">
+<h4>Neboj sa požiadať o pomoc</h4>
+<p>Vyhľadanie pomoci je prejavom zodpovednosti, nie slabosti.</p>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<style>
+/* ===== ZÁVER ===== */
+.conclusion-wrapper {
+max-width: 950px;
+}
+
+.conclusion-wrapper h2 {
+font-size: 42px;
+margin-bottom: 28px;
+}
+
+.conclusion-wrapper h3 {
+font-size: 26px;
+margin: 48px 0 18px;
+}
+
+.conclusion-wrapper p {
+font-size: 17px;
+color: var(--gray);
+line-height: 1.85;
+margin-bottom: 20px;
+}
+
+.recommendations {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 28px;
+margin-top: 32px;
+}
+
+.recommendation-card {
+background: #ffffff;
+padding: 28px;
+border-radius: 14px;
+box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+}
+</style>
+<!-- ===== TEST STRESU ===== -->
+<section class="section section-alt" id="test">
+  <div class="container">
+    <div class="test-wrapper">
+
+      <h2>Test vnímaného stresu (PSS-10)</h2>
+      <p>
+        Dotazník slúži na orientačné posúdenie miery stresu
+        za posledný mesiac.
+      </p>
+
+      <form id="stressTest">
+        <div id="questions"></div>
+
+        <button type="button" class="test-button" onclick="evaluateTest()">
+          Vyhodnotiť test
+        </button>
+      </form>
+
+      <div id="result" class="result-box">
+        <h3 id="resultTitle"></h3>
+        <p id="resultText"></p>
+        <p class="note">
+          Tento test nenahrádza odbornú diagnostiku.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== POMOC ===== -->
+<section class="section section-alt" id="pomoc">
+  <div class="container">
+    <div class="help-wrapper">
+
+      <h2>Pomoc a odborná podpora</h2>
+
+      <p>
+        Ak stres alebo psychická záťaž dlhodobo ovplyvňujú
+        každodenný život, je dôležité vyhľadať odbornú pomoc.
+      </p>
+
+      <div class="help-grid">
+
+        <div class="help-card">
+          <h3>IPčko</h3>
+          <p>
+            Internetová poradňa pre mladých ľudí<br>
+            <a href="https://ipcko.sk" target="_blank">https://ipcko.sk</a>
+          </p>
+        </div>
+
+        <div class="help-card">
+          <h3>Linka dôvery</h3>
+          <p>
+            Duševné zdravie Slovensko<br>
+            <a href="https://www.dusevnezdravie.sk" target="_blank">
+              www.dusevnezdravie.sk
+            </a>
+          </p>
+        </div>
+
+        <div class="help-card">
+          <h3>Odborník</h3>
+          <p>
+            Školský psychológ alebo psychológ
+            môže výrazne pomôcť.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      © 2026 | Duševné zdravie študentov | Školský edukačný projekt
+    </div>
+  </div>
+</footer>
+
+<!-- ===== TEST SCRIPT (BEZ document.write) ===== -->
+<script>
+const questions = [
+  "Ako často ste boli rozrušení kvôli niečomu neočakávanému?",
+  "Ako často ste mali pocit, že nemáte kontrolu nad dôležitými vecami?",
+  "Ako často ste sa cítili nervózni alebo v strese?",
+  "Ako často ste mali pocit, že veci idú podľa vašich predstáv?",
+  "Ako často ste mali pocit, že nezvládate všetko, čo musíte urobiť?",
+  "Ako často ste mali pocit, že dokážete kontrolovať podráždenosť?",
+  "Ako často ste mali pocit, že máte veci pod kontrolou?",
+  "Ako často ste mali pocit, že ťažkosti sa na vás valia?",
+  "Ako často ste boli nahnevaní kvôli veciam, ktoré ste nemohli ovplyvniť?",
+  "Ako často ste mali pocit, že problémy vás prevyšujú?"
+];
+
+const container = document.getElementById("questions");
+
+questions.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `
+    <h4>${i + 1}. ${q}</h4>
+    <div class="options">
+      ${["Nikdy","Takmer nikdy","Niekedy","Pomerne často","Veľmi často"]
+        .map((t, v) => `
+          <label>
+            <input type="radio" name="q${i}" value="${v}" required>
+            ${t}
+          </label>
+        `).join("")}
+    </div>
+  `;
+  container.appendChild(div);
+});
+
+function evaluateTest() {
+  let score = 0;
+  for (let i = 0; i < 10; i++) {
+    const value = document.querySelector(`input[name="q${i}"]:checked`).value;
+    score += [3,5,6].includes(i) ? 4 - value : parseInt(value);
+  }
+
+  const box = document.getElementById("result");
+  const title = document.getElementById("resultTitle");
+  const text = document.getElementById("resultText");
+
+  box.style.display = "block";
+  box.className = "result-box";
+
+  if (score <= 13) {
+    box.classList.add("low");
+    title.innerText = "Nízka miera stresu";
+    text.innerText = "Stres máš dobre pod kontrolou.";
+  } else if (score <= 26) {
+    box.classList.add("medium");
+    title.innerText = "Stredná miera stresu";
+    text.innerText = "Odporúča sa viac oddychu a psychohygieny.";
+  } else {
+    box.classList.add("high");
+    title.innerText = "Vysoká miera stresu";
+    text.innerText = "Zváž úpravu režimu alebo odbornú pomoc.";
+  }
+}
+</script>
+
+<!-- ===== MOBILNÉ MENU ===== -->
+<script>
+function toggleMenu() {
+  document.getElementById("nav-menu").classList.toggle("show");
+}
+function closeMenu() {
+  document.getElementById("nav-menu").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
